@@ -1260,6 +1260,8 @@ html[data-q="low"] .hcore::before{display:none}
       csBox=document.getElementById('cs'),csDots=[],csFound={},csTimer=0,SVGNS='http://www.w3.org/2000/svg';
   try{(JSON.parse(LS.get('av1k18_cs')||'[]')||[]).forEach(function(i){if(i>=0&&i<CS_P.length)csFound[i]=1})}catch(e){}
   var csDone=Object.keys(csFound).length===CS_P.length;
+  /* once complete, the constellation drifts with the background stars (depth like a mid-distance star) instead of staying fixed to the screen; csK eases that in so it doesn't jump */
+  var CS_Z=.5,csK=csDone?1:0,csLastT='';
   var csSvg=document.createElementNS(SVGNS,'svg');csSvg.id='cs-lines';csBox.appendChild(csSvg);
   CS_P.forEach(function(p,i){var d=document.createElement('i');d.className='cs-s';d.setAttribute('data-i',i);csBox.appendChild(d);csDots.push(d)});
   var csCard=document.createElement('div');csCard.id='cs-card';csCard.hidden=true;csBox.appendChild(csCard);
@@ -1588,6 +1590,7 @@ html[data-q="low"] .hcore::before{display:none}
     if(raw<200&&!qChosen&&qLevel!=='low'){fpsAcc+=raw;if(++fpsN===45){if(fpsAcc/45>21)goLite();fpsAcc=0;fpsN=0}}
     if(now-lastInput>3000&&!frozen){var dr=reduce?.3:1;tx=Math.sin(t*.45)*.4*dr;ty=Math.cos(t*.33)*.25*dr}
     var ease=gyro?.16:.08,par=gyro?44:30;cx+=(tx-cx)*ease;cy+=(ty-cy)*ease;
+    if(csDone&&csBox){csK+=(1-csK)*Math.min(1,dt*2.5);var csTr='translate3d('+(-cx*csK*CS_Z*60).toFixed(1)+'px,'+(-cy*csK*CS_Z*60).toFixed(1)+'px,0)';if(csTr!==csLastT){csBox.style.transform=csTr;csLastT=csTr}}
     if(anim)stepAnim(now);
     for(var li=0;li<layers.length;li++){
       var pi=pidx[li],tr='translate3d('+(-cx*LD[li]*par).toFixed(1)+'px,'+(-cy*LD[li]*par).toFixed(1)+'px,0)';
