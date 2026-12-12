@@ -734,7 +734,7 @@ html[data-q="low"] .hcore::before{display:none}
   var SB_URL='https://gydszfnjejndrafawpdc.supabase.co',SB_KEY='sb_publishable_LZRtjI-W-rovCU1GFFb2ag_fog6VqE-',MAIL='av1k18nqd.netlify.app';
   /* FILES_API: paste the address of your Cloudflare files Worker here (for the Worker named "files": 'https://files.av1k18nqd.workers.dev', no slash at the end).
      Empty = files stay in Supabase storage (1 GB). Set = files live in Cloudflare R2 (10 GB free) and the Worker handles uploads, downloads and deletes. */
-  var FILES_API='';
+  var FILES_API='https://c873989d6ed94deba89b60b2465b9a57.r2.cloudflarestorage.com/files';
   var PLAN_BYTES=(FILES_API?10:1)*1024*1024*1024;   /* R2 free tier: 10 GB; Supabase free plan: 1 GB. Change this if a plan changes. */
   var BUCKET='planet-files',MAX=10*1024*1024,CAP_PLANETS=['moon','giant','ringed'];
   var OK_TYPES=['image/jpeg','image/png','image/webp','image/gif','application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
