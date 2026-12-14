@@ -21,8 +21,8 @@ An interactive class banner for **Chuyên Anh AV1K18**, Nguyen Quang Dieu High S
 ## How it's built
 
 - One static file, `index.html`, in plain HTML, CSS and JavaScript
-- [Supabase](https://supabase.com) for accounts and file storage
-- Hosted on Cloudflare Workers, deployed from this repo
+- [Supabase](https://supabase.com) for accounts system
+- Hosted on Cloudflare Workers, deployed from this repo. Used R2 Object Storage for file storage as well.
 
 ## Run it locally
 
